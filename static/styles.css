@@ -1,0 +1,229 @@
+/* --- Dashboard Professional Overhaul --- */
+
+.dashboard-body {
+    background: var(--bg-body);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* --- Global Theme Variables --- */
+:root {
+    --bg-body: #ffffff;
+    --text-main: #1a1a1a;
+    --bg-card: #f9f9f9;
+    --border-color: #e5e7eb;
+}
+
+body.dark-mode {
+    --bg-body: #0f172a;
+    --text-main: #f8fafc;
+    --bg-card: #1e293b;
+    --border-color: #334155;
+}
+
+/* --- APPLY TO DASHBOARD --- */
+.dashboard-body {
+    background-color: var(--bg-body) !important;
+    color: var(--text-main) !important;
+}
+
+.sidebar, .metric-card, .table-container {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+
+/* Ensure the dashboard respects the dark-mode class on the body */
+body.dark-mode.dashboard-body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+}
+
+body.dark-mode .sidebar {
+    background: var(--bg-card);
+    border-right: 1px solid var(--border-color);
+}
+
+body.dark-mode .metric-card, 
+body.dark-mode .table-container {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+body.dark-mode .nav-item {
+    color: #94a3b8; /* Muted slate for dark mode nav */
+}
+
+body.dark-mode .history-table td {
+    color: var(--text-main);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Sidebar: Glassmorphism Effect */
+.sidebar {
+    width: 260px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 30px 20px;
+    position: fixed;
+    height: 100vh;
+    z-index: 100;
+}
+
+.sidebar-logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 50px;
+    color: var(--text-nav);
+}
+
+.sidebar-logo span {
+    color: var(--accent-color);
+    text-shadow: 0 0 15px var(--accent-glow);
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-item:hover, .nav-item.active {
+    background: var(--accent-color);
+    color: white;
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+/* Main Content Area */
+.dashboard-main {
+    flex: 1;
+    margin-left: 260px;
+    padding: 40px;
+    max-width: 1400px;
+}
+
+.dashboard-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-header);
+}
+
+/* Metric Cards: Glowing & Animated */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.metric-card {
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border-color: var(--accent-color);
+}
+
+.metric-label {
+    color: var(--text-muted);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.metric-number {
+    font-size: 32px;
+    font-weight: 800;
+    margin-top: 5px;
+}
+
+.metric-icon {
+    font-size: 35px;
+    opacity: 0.8;
+    background: var(--accent-glow);
+    padding: 15px;
+    border-radius: 15px;
+}
+
+/* Table Container: Elevated */
+.table-container {
+    background: var(--bg-card);
+    border-radius: 24px;
+    border: 1px solid var(--border-color);
+    padding: 30px;
+    box-shadow: var(--shadow);
+}
+
+.table-header h3 {
+    font-size: 20px;
+    color: var(--text-header);
+}
+
+.history-table {
+    width: 100%;
+    border-spacing: 0 10px; /* Gives a "row card" feel */
+    border-collapse: separate;
+}
+
+.history-table th {
+    padding: 15px 20px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.history-table tr {
+    transition: transform 0.2s ease;
+}
+
+.history-table td {
+    background: rgba(128, 128, 128, 0.03);
+    padding: 20px;
+}
+
+.history-table td:first-child { border-radius: 12px 0 0 12px; }
+.history-table td:last-child { border-radius: 0 12px 12px 0; }
+
+.history-table tr:hover td {
+    background: var(--accent-glow);
+}
+
+.table-img-mini {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid var(--border-color);
+}
+
+/* Status Badges */
+.badge {
+    padding: 6px 14px;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.text-success { color: #10b981; font-weight: bold; }
+.text-warning { color: #f59e0b; font-weight: bold; }
+.text-danger { color: #ef4444; font-weight: bold; }

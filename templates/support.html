@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/title.png') }}">
+    <title>Support Center | SmartVision AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo"><a href="{{ url_for('index') }}">SmartVision <span>AI</span></a></div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="{{ url_for('index') }}">Home</a></li>
+                    <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                    <li><a href="#" class="active">Support</a></li>
+                </ul>
+            </nav>
+            <button id="themeToggle"><span id="themeIcon">🌙</span></button>
+        </div>
+    </header>
+
+    <main class="container support-container">
+        <div class="support-hero">
+            <h1>How can we help you?</h1>
+            <p>Search our knowledge base or get in touch with our AI experts.</p>
+        </div>
+
+        <div class="support-grid">
+            <div class="card support-card">
+                <div class="icon">🔍</div>
+                <h3>Knowledge Base</h3>
+                <p>Learn how our ResNet-50 model classifies your data.</p>
+            </div>
+            <div class="card support-card">
+                <div class="icon">🛠️</div>
+                <h3>Technical Support</h3>
+                <p>Troubleshoot API connections and system status issues.</p>
+            </div>
+            <div class="card support-card">
+                <div class="icon">📄</div>
+                <h3>API Docs</h3>
+                <p>Integrate SmartVision AI into your own applications.</p>
+            </div>
+        </div>
+
+        <div class="support-flex-layout">
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-item">
+                    <h4>What file formats are supported?</h4>
+                    <p>We support JPG, PNG, and WebP formats up to 10MB.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>How accurate is the classification?</h4>
+                    <p>Our current model operates at 97.8% accuracy on the CIFAR-10 dataset.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Is my data private?</h4>
+                    <p>Yes, images are processed in real-time and not stored unless you save them to your dashboard.</p>
+                </div>
+            </section>
+
+            <section class="contact-form-wrapper">
+                <h2>Send us a Message</h2>
+                <form action="#" class="support-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Issue Category</label>
+                        <select>
+                            <option>Model Accuracy</option>
+                            <option>Account Issues</option>
+                            <option>Bug Report</option>
+                            <option>General Inquiry</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea rows="5" placeholder="Describe your issue..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

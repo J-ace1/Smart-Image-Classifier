@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/title.png') }}">
+    <title>AI Dashboard | SmartVision</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-logo">SmartVision <span>AI</span></div>
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('index') }}" class="nav-item">🏠 Home</a>
+                <a href="javascript:void(0)" class="nav-item active">📊 Dashboard</a>
+                <a href="{{ url_for('support') }}" class="nav-item">💬 Support</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="themeToggle" class="theme-btn" title="Toggle Theme">
+                    <span id="themeIcon">🌙</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <h2>User Command Center</h2>
+                <div class="user-profile">
+                    <span>Admin User</span>
+                    <div class="avatar">A</div>
+                </div>
+            </header>
+
+            <section class="metrics-grid">
+                <div class="metric-card">
+                     <div class="metric-info">
+                        <span class="metric-label">Total Scans</span>
+                        <p class="metric-number" id="stat-total">{{ total }}</p>
+                    </div>
+                    <div class="metric-icon">📈</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <span class="metric-label">Avg. Accuracy</span>
+                        <p class="metric-number" id="stat-avg">{{ avg }}%</p>
+                    </div>
+                    <div class="metric-icon">🎯</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <span class="metric-label">System Status</span>
+                        <p class="metric-number status-online" style="color: #10b981;">Online</p>
+                    </div>
+                    <div class="metric-icon">⚡</div>
+                </div>
+            </section>
+
+            <section class="table-container">
+                <div class="table-header">
+                    <h3>Recent Classification History</h3>
+                    <div class="table-actions">
+                        <input type="text" id="tableSearch" onkeyup="filterTable()" placeholder="Search predictions..." class="search-input">
+                        <button class="btn-outline" onclick="window.print()">Print Report</button>
+                    </div>
+                </div>
+                
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Preview</th>
+                            <th>Filename</th>
+                            <th>Date</th>
+                            <th>Prediction</th>
+                            <th>Confidence</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        {% if history %}
+                            {% for row in history %}
+                            <tr>
+                                <td>
+                                    <img src="{{ url_for('static', filename='uploads/' + row[0]) }}" 
+                                         class="table-img-mini" 
+                                         alt="preview"
+                                         onerror="this.src='https://via.placeholder.com/50?text=NA';">
+                                </td>
+                                <td>{{ row[0] }}</td> 
+                                <td>{{ row[3] }}</td> 
+                                <td><strong>{{ row[1] }}</strong></td> 
+                                <td>
+                                    <span class="{% if row[2] >= 0.8 %}text-success{% elif row[2] >= 0.5 %}text-warning{% else %}text-danger{% endif %}">
+                                        {{ (row[2] * 100) | round(1) }}%
+                                    </span>
+                                </td>
+                                <td><span class="badge success">Completed</span></td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    No classification history found. Start by uploading an image!
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
