@@ -5,119 +5,122 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/title.png') }}">
-    <title>Smart Image Classifier</title>
-    <!-- Correct way to load CSS in Flask -->
+    <title>Smart Image Classifier | SmartVision AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
-    <!-- Header -->
     <header class="main-header">
-    <div class="header-container">
-        <div class="logo">
-            <a href="#">SmartVision <span>AI</span></a>
-        </div>
-        
-        <nav class="nav-menu" id="navMenu">
-            <ul>
-                <li><a href="{{ url_for('index') }}">Home</a></li>
-                <li><a href="#">Upload</a></li>
-                <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
-                <li><a href="{{ url_for('support') }}">Support</a></li>
-            </ul>
-        </nav>
+        <div class="header-container">
+            <div class="logo">
+                <a href="{{ url_for('index') }}">SmartVision <span>AI</span></a>
+            </div>
+            
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="{{ url_for('index') }}">Home</a></li>
+                    <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                    <li><a href="{{ url_for('support') }}">Support</a></li>
+                </ul>
+            </nav>
 
-        <div class="header-actions">
-            <button id="themeToggle" title="Toggle Light/Dark Mode">
-                <span id="themeIcon">🌙</span>
-            </button>
-            <div class="menu-toggle" id="menuToggle">&#9776;</div>
+            <div class="header-actions">
+                <button id="themeToggle" title="Toggle Light/Dark Mode">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                <div class="menu-toggle" id="menuToggle">&#9776;</div>
+            </div>
         </div>
+    </header>
+
+    <div id="uploadProgressContainer" style="display:none; width: 100%; max-width: 900px; margin: 80px auto 10px; background: #ddd; border-radius: 5px;">
+        <div id="uploadProgressBar" style="width: 0%; height: 10px; background: #4a90e2; border-radius: 5px; transition: width 0.3s;"></div>
     </div>
-</header>
 
-<div id="uploadProgressContainer" style="display:none; width: 100%; max-width: 900px; margin: 10px auto; background: #ddd; border-radius: 5px;">
-    <div id="uploadProgressBar" style="width: 0%; height: 10px; background: #4a90e2; border-radius: 5px; transition: width 0.3s;"></div>
-</div>
-
-    <!-- Main Content -->
-    <div class="container">
+    <main class="container">
         <h1>Smart Image Classifier</h1>
 
-        <!-- Upload Section -->
-        <div class="upload-box" onclick="openFile()">
+        <div class="upload-box" onclick="openFile()" id="dropZone">
             <p>Click or Drag Image Here</p>
             <p><strong>Upload Image</strong></p>
             <input type="file" id="imageInput" accept="image/*" hidden>
         </div>
 
-        <!-- Action Buttons -->
         <div class="centre">
-            <button onclick="classifyImage()">Classify Image</button>
+            <button class="classify-btn" onclick="classifyImage()">
+                <i class="fas fa-microchip"></i> Classify Image
+            </button>
         </div>
 
-        <!-- Loading Message -->
-        <div id="loading" style="display:none;">
-            Processing image... Please wait
+        <div id="loading" style="display:none;" class="loading-status">
+            <i class="fas fa-spinner fa-spin"></i> Processing image... Please wait
         </div>
 
-        <!-- Results Section -->
         <div class="result-section">
             <div class="card">
                 <h3>Uploaded Image</h3>
-                <img id="preview" src="">
-                <button id="removeBtn" onclick="removeImage()" style="display:none;">Remove Image</button>
+                <div class="preview-wrapper">
+                    <img id="preview" src="" alt="Preview">
+                    <button id="removeBtn" class="remove-overlay" onclick="removeImage()" style="display:none;" title="Remove Image">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
             </div>
+
             <div class="card">
                 <h3>Prediction Result</h3>
-                <p id="prediction">No prediction yet</p>
-                <p id="confidence"></p>
+                <div class="prediction-output">
+                    <p id="prediction">No prediction yet</p>
+                    <p id="confidence" class="confidence-score"></p>
+                </div>
             </div>
         </div>
-    </div>
+    </main>
 
-    <!-- Footer -->
     <footer class="main-footer">
         <div class="footer-container">
             <div class="footer-box">
                 <h3>SmartVision AI</h3>
                 <p>Image Classification System</p>
                 <p>Version: 1.0.0</p>
-                <p>Status: Online</p>
+                <p class="status-online">Status: <span class="highlight-green">Online</span></p>
             </div>
+            
             <div class="footer-box">
                 <h3>Quick Links</h3>
                 <ul>
                     <li><a href="{{ url_for('index') }}">Home</a></li>
-                    <li><a href="#">Upload Image</a></li>
-                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
                     <li><a href="{{ url_for('support') }}">Support</a></li>
                 </ul>
             </div>
+
             <div class="footer-box">
                 <h3>AI Model</h3>
                 <p>Model: CNN</p>
                 <p>Architecture: ResNet-50</p>
-                <p>Accuracy: 97.8%</p>
+                <p>Accuracy: <span class="highlight-green">97.8%</span></p>
                 <p>Dataset: CIFAR-10</p>
                 <p>Last Trained: Feb 2026</p>
             </div>
+
             <div class="footer-box">
                 <h3>Contact & Support</h3>
-                <p>Email: support@smartvision.com</p>
-                <p>Phone: +25470000000</p>
-            </div>
-            <div class="social-links">
-                <a href="https://github.com/login" target="_blank">GitHub</a>
-                <a href="https://www.linkedin.com/login" target="_blank">LinkedIn</a>
+                <p><i class="fas fa-envelope"></i> support@smartvision.com</p>
+                <p><i class="fas fa-phone"></i> +25470000000</p>
             </div>
 
+            <div class="social-links">
+                <a href="https://github.com/login" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                <a href="https://www.linkedin.com/login" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            </div>
         </div>
+
         <div class="footer-bottom">
             <div class="footer-legal">
-                <a href="#">Privacy Policy</a>
-                <a href="#">Data Policy</a>
-                <a href="#">Disclaimer</a>
+                <a href="{{ url_for('privacy_policy') }}">Privacy Policy</a>
+                <a href="{{ url_for('data_policy') }}">Data Policy</a>
             </div>
             <div class="footer-copy">
                 <p>&copy; 2026 Jace | edX Global Institute</p>
@@ -125,7 +128,6 @@
         </div>
     </footer>
 
-    <!-- Correct way to load JS in Flask -->
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>

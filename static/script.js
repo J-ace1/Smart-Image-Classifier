@@ -10,6 +10,31 @@ function openFile() {
     }
 }
 
+// The Remove Image Logic
+function removeImage() {
+    const input = document.getElementById('imageInput');
+    const preview = document.getElementById('preview');
+    const removeBtn = document.getElementById('removeBtn');
+    
+    // Clear the file input
+    if (input) input.value = ""; 
+    
+    // Hide elements and clear source
+    if (preview) {
+        preview.src = "";
+        preview.style.display = 'none';
+    }
+    if (removeBtn) {
+        removeBtn.style.display = 'none';
+    }
+    
+    // Reset status text
+    const predictionText = document.getElementById('prediction');
+    const confidenceText = document.getElementById('confidence');
+    if (predictionText) predictionText.innerText = "No prediction yet";
+    if (confidenceText) confidenceText.innerText = "";
+}
+
 // Improved Classify Function with Progress Bar
 async function classifyImage() {
     const fileInput = document.getElementById('imageInput');
@@ -22,6 +47,7 @@ async function classifyImage() {
         return;
     }
 
+    // Show loading UI
     progressContainer.style.display = 'block';
     progressBar.style.width = '30%';
     loading.style.display = 'block';
@@ -31,14 +57,19 @@ async function classifyImage() {
 
     try {
         progressBar.style.width = '60%';
-        const response = await fetch("/classify", {
-    method: "POST",
-    body: formData
-});
         
+        // Ensure this matches your Flask route (usually /predict or /classify)
+        const response = await fetch("/classify", {
+            method: "POST",
+            body: formData
+        });
+        
+        if (!response.ok) throw new Error("Classification failed");
+
         progressBar.style.width = '90%';
         const result = await response.json();
         
+        // Update Results
         document.getElementById('prediction').textContent = result.prediction;
         document.getElementById('confidence').textContent = 
             "Confidence: " + (result.confidence * 100).toFixed(2) + "%";
@@ -46,8 +77,10 @@ async function classifyImage() {
         progressBar.style.width = '100%';
     } catch (error) {
         document.getElementById('prediction').textContent = "Error!";
+        document.getElementById('confidence').textContent = "Could not connect to AI server.";
         console.error(error);
     } finally {
+        // Delay hiding the progress bar so the user sees 100%
         setTimeout(() => {
             progressContainer.style.display = 'none';
             progressBar.style.width = '0%';
@@ -59,6 +92,7 @@ async function classifyImage() {
 // --- 2. INITIALIZATION (Runs when page loads) ---
 
 document.addEventListener("DOMContentLoaded", function() {
+    
     // A. THEME TOGGLE LOGIC
     const toggleButton = document.getElementById("themeToggle");
     const themeIcon = document.getElementById("themeIcon");
@@ -70,6 +104,7 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     };
 
+    // Load saved theme
     if (localStorage.getItem("theme") === "dark") {
         body.classList.add("dark-mode");
         updateIcon();
@@ -92,9 +127,10 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    // C. IMAGE PREVIEW LOGIC (The missing piece)
+    // C. IMAGE PREVIEW LOGIC
     const imageInput = document.getElementById('imageInput');
     const preview = document.getElementById('preview');
+    const removeBtn = document.getElementById('removeBtn');
 
     if (imageInput && preview) {
         imageInput.addEventListener('change', function(event) {
@@ -103,9 +139,14 @@ document.addEventListener("DOMContentLoaded", function() {
                 const reader = new FileReader();
                 reader.onload = function(e) {
                     preview.src = e.target.result;
-                    preview.style.display = 'block'; // Make sure the image is visible
+                    preview.style.display = 'block'; 
+                    if (removeBtn) removeBtn.style.display = 'flex'; // Show Remove Button
                 };
                 reader.readAsDataURL(file);
+                
+                // Clear old prediction text when a new image is loaded
+                document.getElementById('prediction').innerText = "Ready to Classify";
+                document.getElementById('confidence').innerText = "";
             }
         });
     }

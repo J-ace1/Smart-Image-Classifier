@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/title.png') }}">
+    <title>Data Policy | SmartVision AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='data.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="{{ url_for('index') }}">SmartVision <span>AI</span></a>
+            </div>
+            
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="{{ url_for('index') }}">Home</a></li>
+                    <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                    <li><a href="{{ url_for('support') }}">Support</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button id="themeToggle" title="Toggle Light/Dark Mode">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                <div class="menu-toggle" id="menuToggle">&#9776;</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="background-blobs"></div>
+
+    <main class="container">
+        <header class="policy-header">
+            <h1>Data & Privacy Policy</h1>
+            <p>Transparency in how we train, process, and protect your visual data.</p>
+        </header>
+
+        <section class="grid">
+            <div class="card">
+                <div class="icon-box"><i class="fas fa-camera"></i></div>
+                <h3>Data Collection</h3>
+                <p>We only process images explicitly uploaded for classification. We do not access your local storage or camera without permission.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon-box"><i class="fas fa-brain"></i></div>
+                <h3>Model Training</h3>
+                <p>User-uploaded images are <strong>not</strong> used to retrain our base models unless you opt-in to our "Improve AI" program.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon-box"><i class="fas fa-user-shield"></i></div>
+                <h3>Privacy First</h3>
+                <p>All metadata (EXIF data) is stripped upon upload to ensure your location and device info remains private.</p>
+            </div>
+        </section>
+
+        <section class="content-body">
+            <h2>Our Commitment</h2>
+            <p>Your trust is the foundation of our image classification project. We adhere to the following principles:</p>
+            <ul>
+                <li><strong>Retention:</strong> Images are cached for processing and deleted after 24 hours.</li>
+                <li><strong>Encryption:</strong> All data is transferred via SSL/TLS 1.3 encryption.</li>
+                <li><strong>Compliance:</strong> Our workflows are designed with GDPR and CCPA standards in mind.</li>
+            </ul>
+            <a href="#" class="btn">Download Full PDF</a>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-box">
+                <h3>SmartVision AI</h3>
+                <p>Image Classification System</p>
+                <p>Version: 1.0.0</p>
+                <p class="status-online">Status: <span class="highlight-green">Online</span></p>
+            </div>
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="{{ url_for('index') }}">Home</a></li>
+                    <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                    <li><a href="{{ url_for('support') }}">Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-box">
+                <h3>AI Model</h3>
+                <p>Model: CNN</p>
+                <p>Architecture: ResNet-50</p>
+                <p>Accuracy: <span class="highlight-green">97.8%</span></p>
+                <p>Dataset: CIFAR-10</p>
+                <p>Last Trained: Feb 2026</p>
+            </div>
+            <div class="footer-box">
+                <h3>Contact & Support</h3>
+                <p>Email: support@smartvision.com</p>
+                <p>Phone: +25470000000</p>
+            </div>
+            <div class="social-links">
+                <a href="https://github.com/login" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                <a href="https://www.linkedin.com/login" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-legal">
+                <a href="{{ url_for('privacy_policy') }}">Privacy Policy</a>
+                <a href="{{ url_for('data_policy') }}">Data Policy</a>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2026 Jace | edX Global Institute</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='data.js') }}"></script>
+</body>
+</html>
