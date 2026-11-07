@@ -59,12 +59,12 @@ def support():
 @app.route('/privacy-policy')
 def privacy_policy():
     # Use the dash here because that is what your file is named!
-    return render_template('privacy-policy.html')
+    return render_template('privacy_policy.html')
 
 @app.route('/data-policy')
 def data_policy():
     # Use the dash here too!
-    return render_template('data-policy.html')
+    return render_template('data_policy.html')
 
 @app.route('/dashboard')
 def dashboard():
