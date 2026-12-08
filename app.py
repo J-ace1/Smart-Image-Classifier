@@ -4,12 +4,37 @@ from torchvision import transforms
 from PIL import Image
 import torch
 import sqlite3
-import os
-from flask_cors import CORS # Added for professional connectivity
+from extensions import bcrypt, cors, db, jwt
+from config import Config
+from models import TokenBlocklist
 
 # Flask setup
 app = Flask(__name__, static_folder="static", template_folder="templates")
-CORS(app) # Prevents browser blocks
+app.config.from_object(Config)
+bcrypt.init_app(app)
+db.init_app(app)
+jwt.init_app(app)
+cors.init_app(app, resources={r"/api/*": {"origins": app.config["CORS_ORIGINS"]}})
+
+@jwt.token_in_blocklist_loader
+def is_token_blocklisted(_jwt_header, jwt_payload):
+    del _jwt_header
+    jti = jwt_payload["jti"]
+    with app.app_context():
+        return db.session.query(TokenBlocklist.id).filter_by(jti=jti).first() is not None
+
+from routes.auth import bp as auth_bp
+from routes.health import bp as health_bp
+from routes.history import bp as history_bp
+from routes.notifications import bp as notifications_bp
+
+app.register_blueprint(auth_bp)
+app.register_blueprint(health_bp)
+app.register_blueprint(history_bp)
+app.register_blueprint(notifications_bp)
+
+with app.app_context():
+    db.create_all()
 
 # Ensure the database exists with the correct schema
 def init_db():

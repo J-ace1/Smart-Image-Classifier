@@ -1,4 +1,4 @@
-# SmartVision AI: Image Classification System 🚀
+# SmartVision AI: Image Classification and Health Monitoring
 
 SmartVision AI is a high-performance image classification platform built with Python and Flask. It utilizes a Deep Learning model (ResNet-50) to categorize images from the CIFAR-10 dataset with high precision. Featuring a modern, responsive glassmorphism UI with native Dark Mode support.
 
@@ -15,6 +15,7 @@ SmartVision AI is a high-performance image classification platform built with Py
 * **Adaptive Themes:** Native Light and Dark mode toggle with persistent user preference (Local Storage).
 * **Privacy Centric:** Automatic EXIF metadata stripping and 24-hour data retention policy.
 * **Developer Friendly:** Integrated support center and comprehensive API documentation structure.
+* **Health Monitoring API:** JWT authentication, measurements, history, statistics, notifications, and report export.
 
 ---
 
@@ -50,8 +51,14 @@ Follow these steps to get your local development environment running.
 3. Install dependencies:
      pip install -r requirements.txt
 
-4. Run the application:
+4. Copy the environment template and replace the development secrets:
+     cp .env.example .env
+
+5. Run the application:
      python app.py
+
+By default, the application uses SQLite at `database.db`. Set `DB_USER` and
+`DB_PASSWORD` (and optionally the other `DB_*` variables) to use MySQL.
 
 📂 Project Structure
 

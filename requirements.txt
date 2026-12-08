@@ -1,4 +1,12 @@
-flask
-torch
-torchvision
-pillow
+Flask==3.1.2
+Flask-SQLAlchemy==3.1.1
+Flask-Bcrypt==1.0.1
+Flask-JWT-Extended==4.6.0
+Flask-CORS==6.0.1
+PyMySQL==1.1.1
+cryptography==42.0.8
+python-dotenv==1.0.1
+reportlab==4.2.2
+torch==2.10.0
+torchvision==0.25.0
+pillow==12.1.0
